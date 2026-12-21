@@ -1,0 +1,36 @@
+name: Publish VIGOR
+on:
+  push:
+    branches: [main]
+    paths: ['release/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Restore and verify original media and site
+        run: |
+          cat release/vigor.part?? > site.zip
+          echo '3dc91b22195dc55fe3503c3e436d7f56654428c63aa70fbdcd5d3424f729efe2  site.zip' | sha256sum -c -
+          unzip -q site.zip -d public
+          test -s public/index.html
+          test -s public/assets/videos/vigor-gym.mp4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@v4
