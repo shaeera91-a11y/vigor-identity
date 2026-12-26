@@ -26,6 +26,9 @@ jobs:
           cat release/vigor.part?? > site.zip
           echo '3dc91b22195dc55fe3503c3e436d7f56654428c63aa70fbdcd5d3424f729efe2  site.zip' | sha256sum -c -
           unzip -q site.zip -d public
+          cp -R release/overlay/. public/
+          cat release/signature.part? > public/assets/videos/signature.mp4
+          echo '051658b0754aa61fbc9abca4bc4e45eb6ca45003a882846443d0b1db11d6dc70  public/assets/videos/signature.mp4' | sha256sum -c -
           test -s public/index.html
           test -s public/assets/videos/vigor-gym.mp4
       - uses: actions/configure-pages@v5

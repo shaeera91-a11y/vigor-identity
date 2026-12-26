@@ -1,0 +1,26 @@
+/* The runner keeps its full vertical field even on widescreen. */
+@media(prefers-reduced-motion:no-preference){
+ #opening{height:calc(120svh + max(100svh,66.666667vw))}
+ #opening .stage,.hero .aperture,.hero img{height:clamp(66.666667vw,100svh,92vw)}
+ #opening .hero{height:max(100svh,66.666667vw)}
+}
+#origin{padding-top:0;padding-bottom:11vw;isolation:isolate}
+.signature{position:relative;height:26vw;display:grid;place-items:center;overflow:hidden}
+.signature .logo{width:37.7vw;margin:0;transition:opacity .18s}
+.signature video{width:61vw;height:auto;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);mix-blend-mode:screen;opacity:0;pointer-events:none;transition:opacity .18s;mask-image:linear-gradient(transparent 13%,black 24% 76%,transparent 87%)}
+.signature video{mask-image:linear-gradient(transparent 13%,black 24% 76%,transparent 87%),linear-gradient(90deg,transparent,black 12% 88%,transparent);mask-composite:intersect}
+.signature.live video{opacity:1}
+.signature.live .logo{opacity:0}
+.signature button{position:absolute;right:2.6vw;top:50%;transform:translateY(-50%);width:clamp(40px,3.2vw,58px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#1113;color:#ddd;border:1px solid #fff4;transition:color .2s,border-color .2s}
+.signature button:hover,.signature button:focus-visible{color:white;border-color:var(--red)}
+.signature button[hidden]{display:none}
+.signature button svg{width:48%;height:48%;fill:currentColor}
+.signature button path{display:none}
+.signature button[data-action=play] .play,.signature button[data-action=pause] .pause,.signature button[data-action=replay] .replay{display:block}
+@media(max-width:740px){
+ .signature{height:35vw}
+ .signature video{width:84vw}
+ .signature .logo{width:51.9vw}
+ .signature button{right:1.6vw;width:38px}
+}
+
